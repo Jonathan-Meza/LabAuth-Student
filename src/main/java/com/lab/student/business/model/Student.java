@@ -6,6 +6,9 @@ public class Student {
     private String nombre;
     private Double nota;
 
+    public Student() {
+    }
+
     public Student(String nombre, Double nota) {
         this.nombre = nombre;
         this.nota = nota;
