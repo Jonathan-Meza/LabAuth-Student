@@ -36,7 +36,7 @@ public class StudentResource {
     @Produces(MediaType.TEXT_PLAIN)
     public String sync() {
         projectionService.synchronize();
-        return "Hello from Quarkus REST";
+        return "Synchronized";
     }
 
     @PUT
