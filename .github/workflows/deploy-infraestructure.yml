@@ -51,12 +51,12 @@ jobs:
       - name: Deploy H2
         run: |
           export KUBECONFIG=$HOME/.kube/config
-          kubectl apply -f k8s/h2.yaml
+          kubectl apply -f k8s/infraestructure/h2.yaml
 
       - name: Deploy MongoDB
         run: |
           export KUBECONFIG=$HOME/.kube/config
-          kubectl apply -f k8s/mongodb.yaml
+          kubectl apply -f k8s/infraestructure/mongodb.yaml
 
       ############################################################
       # WAIT
