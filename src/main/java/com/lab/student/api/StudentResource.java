@@ -2,14 +2,18 @@ package com.lab.student.api;
 
 import com.lab.common.mappers.DTOMapper;
 import com.lab.student.api.dto.StudentCreateDTO;
+import com.lab.student.api.dto.StudentResponseDTO;
 import com.lab.student.api.dto.StudentUpdateDTO;
 import com.lab.student.projection.StudentProjectionService;
 import com.lab.student.business.StudentService;
 import com.lab.student.business.model.Student;
+import io.quarkus.logging.Log;
 import jakarta.inject.Inject;
 import jakarta.ws.rs.*;
 import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.Response;
+
+import java.util.List;
 
 @Path("/students")
 public class StudentResource {
@@ -66,9 +70,11 @@ public class StudentResource {
     @Path("/getAll")
     public Response findAll() {
 
-        
+        List<StudentResponseDTO> result = dtoMapper.toStudentDTOList(service.findAll());
+        Log.info(String.format("Student Resource: %d elementos encontrados",result.size()));
+
         return Response
-                .ok(dtoMapper.toStudentDTOList(service.findAll()))
+                .ok(result)
                 .build();
 
 
