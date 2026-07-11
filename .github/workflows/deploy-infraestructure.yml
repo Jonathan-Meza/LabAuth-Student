@@ -6,8 +6,8 @@ on:
       - main
     paths:
       - 'Dockerfile.h2'
-      - 'k8s/h2.yaml'
-      - 'k8s/mongodb.yaml'
+      - 'k8s/infraestructure/h2.yaml'
+      - 'k8s/infraestructure/mongodb.yaml'
       - '.github/workflows/deploy-infrastructure.yml'
 
 jobs:
