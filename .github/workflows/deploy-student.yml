@@ -61,12 +61,12 @@ jobs:
 
       - name: Build image
         run: |
-          podman build -t cqrs-api:1.0 .
+          podman build -t student-api:1.0 .
 
       - name: Import image
         run: |
-          podman save cqrs-api:1.0 -o cqrs-api.tar
-          sudo k3s ctr images import cqrs-api.tar
+          podman save student-api:1.0 -o student-api.tar
+          sudo k3s ctr images import student-api.tar
 
       ############################################################
       # DEPLOY
@@ -87,7 +87,7 @@ jobs:
         run: |
           export KUBECONFIG=$HOME/.kube/config
 
-          kubectl rollout restart deployment/cqrs-api \
+          kubectl rollout restart deployment/student-api \
             -n cqrs-lab
 
       ############################################################
@@ -98,6 +98,6 @@ jobs:
         run: |
           export KUBECONFIG=$HOME/.kube/config
 
-          kubectl rollout status deployment/cqrs-api \
+          kubectl rollout status deployment/student-api \
             -n cqrs-lab \
             --timeout=120s
