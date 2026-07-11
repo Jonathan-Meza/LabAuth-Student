@@ -30,7 +30,7 @@ jobs:
       - name: Ensure infrastructure
         run: |
           export KUBECONFIG=$HOME/.kube/config
-          kubectl apply -f k8s/infrastructure
+          kubectl apply -f k8s/infraestructure
 
       - name: Wait for H2
         run: |
