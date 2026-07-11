@@ -36,16 +36,14 @@ public class StudentViewRepositoryMongo
 
     @Override
     public List<Student> findAll() {
+        
 
-        return null;
-
-        /*
         return repository.listAll()
                 .stream()
                 .map(mapper::toStudentDomain)
                 .toList();
 
-         */
+
     }
 
 

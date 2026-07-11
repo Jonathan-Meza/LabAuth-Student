@@ -49,6 +49,7 @@ public class StudentService {
     public List<Student> findAll() {
 
         List<Student> result = viewRepository.findAll();
+        Log.info(String.format("Student Service: %b se ha encontrado null",result==null));
         Log.info(String.format("Student Service: %d elementos encontrados",result.size()));
         return result;
     }
