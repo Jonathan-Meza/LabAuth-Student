@@ -9,6 +9,7 @@ on:
       - 'k8s/infraestructure/h2.yaml'
       - 'k8s/infraestructure/mongodb.yaml'
       - '.github/workflows/deploy-infrastructure.yml'
+    workflow_dispatch: {}
 
 jobs:
   deploy:
