@@ -3,7 +3,7 @@ package com.lab.student.api;
 import com.lab.common.mappers.DTOMapper;
 import com.lab.student.api.dto.StudentCreateDTO;
 import com.lab.student.api.dto.StudentUpdateDTO;
-import com.lab.student.business.StudentProjectionService;
+import com.lab.student.projection.StudentProjectionService;
 import com.lab.student.business.StudentService;
 import com.lab.student.business.model.Student;
 import jakarta.inject.Inject;

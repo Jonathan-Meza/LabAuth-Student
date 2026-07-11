@@ -1,4 +1,4 @@
-package com.lab.student.business;
+package com.lab.student.projection;
 
 
 import com.lab.common.mappers.CommandMapper;
@@ -36,7 +36,6 @@ public class StudentProjectionService {
     }
 
 
-    @Transactional
     public void synchronize() {
 
 
