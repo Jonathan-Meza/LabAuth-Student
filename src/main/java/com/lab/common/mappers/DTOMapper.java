@@ -6,6 +6,8 @@ import com.lab.student.api.dto.StudentResponseDTO;
 import com.lab.student.business.model.Student;
 import jakarta.enterprise.context.ApplicationScoped;
 
+import java.util.List;
+
 @ApplicationScoped
 public class DTOMapper {
 
@@ -34,5 +36,16 @@ public class DTOMapper {
                 student.getNombre(),
                 student.getNota()
         );
+    }
+
+    public List<StudentResponseDTO> toStudentDTOList(List<Student> students) {
+
+        if (students == null) {
+            return null;
+        }
+
+        return students.stream()
+                .map(this::toStudentDTO)
+                .toList();
     }
 }

@@ -68,7 +68,7 @@ public class StudentResource {
 
         
         return Response
-                .ok(service.findAll())
+                .ok(dtoMapper.toStudentDTOList(service.findAll()))
                 .build();
 
 
