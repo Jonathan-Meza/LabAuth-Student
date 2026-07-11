@@ -36,7 +36,7 @@ public class StudentViewRepositoryMongo
 
     @Override
     public List<Student> findAll() {
-        
+
 
         return repository.listAll()
                 .stream()
@@ -63,12 +63,11 @@ public class StudentViewRepositoryMongo
         }
 
 
-        return null;
-        /*
+
         return Optional.of(
                 mapper.toStudentDomain(entity)
         );
 
-         */
+         
     }
 }
