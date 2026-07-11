@@ -45,10 +45,9 @@ public class StudentResource {
             @PathParam("id") Long id,
             StudentUpdateDTO dto) {
 
-        //Student student = service.update(id, dto);
-        //return Response.ok(student).build();
+        Student student = service.update(id, dto);
+        return Response.ok(student).build();
 
-        return Response.ok().build();
     }
 
     @POST
@@ -86,13 +85,22 @@ public class StudentResource {
     public Response findById(
             @PathParam("id") Long id) {
 
-        /*
+
         return Response
-                .ok(service.findById(id))
+                .ok(dtoMapper.toStudentDTO(service.findById(id)))
                 .build();
 
-         */
 
-        return Response.ok().build();
+    }
+
+    @DELETE
+    @Path("/{id}")
+    public Response delete(@PathParam("id") Long id) {
+
+        service.delete(id);
+
+        return Response
+                .status(Response.Status.NO_CONTENT)
+                .build();
     }
 }

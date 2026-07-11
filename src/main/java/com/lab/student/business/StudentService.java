@@ -1,5 +1,6 @@
 package com.lab.student.business;
 
+import com.lab.student.api.dto.StudentUpdateDTO;
 import com.lab.student.business.exception.InvalidGradeException;
 import com.lab.student.business.exception.StudentNotFoundException;
 import com.lab.student.business.model.Student;
@@ -61,5 +62,37 @@ public class StudentService {
                 .orElseThrow(
                         () -> new StudentNotFoundException("No se ha hallado ningun estudiante.")
                 );
+    }
+
+    public Student update(Long id, StudentUpdateDTO dto) {
+
+        Student existingStudent = viewRepository.findById(id)
+                .orElseThrow(
+                        () -> new StudentNotFoundException(
+                                "No se ha hallado ningun estudiante."
+                        )
+                );
+
+
+        existingStudent.setNombre(dto.getNombre());
+        existingStudent.setNota(dto.getNota());
+
+
+        initiateStudent(existingStudent);
+
+
+        return writeRepository.update(existingStudent);
+    }
+    public void delete(Long id) {
+
+        Student student = viewRepository.findById(id)
+                .orElseThrow(
+                        () -> new StudentNotFoundException(
+                                "No se ha hallado ningun estudiante."
+                        )
+                );
+
+
+        writeRepository.delete(id);
     }
 }
