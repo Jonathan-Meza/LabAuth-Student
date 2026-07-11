@@ -24,6 +24,14 @@ public class StudentResource {
         return "Hello from Quarkus REST";
     }
 
+    @GET
+    @Path("/sync")
+    @Produces(MediaType.TEXT_PLAIN)
+    public String sync() {
+
+        return "Hello from Quarkus REST";
+    }
+
     @PUT
     @Path("/{id}")
     public Response update(
