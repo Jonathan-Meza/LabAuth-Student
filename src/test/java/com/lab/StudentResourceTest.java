@@ -11,7 +11,7 @@ class StudentResourceTest {
     @Test
     void testHelloEndpoint() {
         given()
-          .when().get("/students")
+          .when().get("/students/hello")
           .then()
              .statusCode(200)
              .body(is("Hello from Quarkus REST"));
