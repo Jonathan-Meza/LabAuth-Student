@@ -5,6 +5,7 @@ import com.lab.student.business.exception.StudentNotFoundException;
 import com.lab.student.business.model.Student;
 import com.lab.student.business.repository.StudentViewRepository;
 import com.lab.student.business.repository.StudentWriteRepository;
+import io.quarkus.logging.Log;
 import jakarta.enterprise.context.ApplicationScoped;
 
 import java.util.List;
@@ -47,7 +48,9 @@ public class StudentService {
 
     public List<Student> findAll() {
 
-        return viewRepository.findAll();
+        List<Student> result = viewRepository.findAll();
+        Log.info(String.format("Student Service: %d elementos encontrados",result.size()));
+        return result;
     }
 
 
