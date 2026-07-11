@@ -1,4 +1,4 @@
-package com.lab.student.projection;
+package com.lab.student.business;
 
 public class StudentProjectionService {
 }
