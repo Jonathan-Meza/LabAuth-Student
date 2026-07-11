@@ -63,14 +63,13 @@ public class StudentResource {
     @Path("/getAll")
     public Response findAll() {
 
-        /*
+        
         return Response
                 .ok(service.findAll())
                 .build();
 
-         */
 
-        return Response.ok().build();
+
     }
 
     @GET
