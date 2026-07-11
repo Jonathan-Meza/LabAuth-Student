@@ -3,6 +3,7 @@ package com.lab.student.api;
 import com.lab.common.mappers.DTOMapper;
 import com.lab.student.api.dto.StudentCreateDTO;
 import com.lab.student.api.dto.StudentUpdateDTO;
+import com.lab.student.business.StudentProjectionService;
 import com.lab.student.business.StudentService;
 import com.lab.student.business.model.Student;
 import jakarta.inject.Inject;
@@ -14,6 +15,8 @@ import jakarta.ws.rs.core.Response;
 public class StudentResource {
     @Inject
     StudentService service;
+    @Inject
+    StudentProjectionService projectionService;
     @Inject
     DTOMapper dtoMapper;
 
@@ -28,7 +31,7 @@ public class StudentResource {
     @Path("/sync")
     @Produces(MediaType.TEXT_PLAIN)
     public String sync() {
-
+        projectionService.synchronize();
         return "Hello from Quarkus REST";
     }
 

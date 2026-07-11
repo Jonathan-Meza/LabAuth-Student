@@ -8,6 +8,7 @@ import com.lab.student.command.repository.StudentJpaRepository;
 import com.lab.student.query.entity.StudentViewEntity;
 import com.lab.student.query.repository.StudentViewMongoRepository;
 
+import io.quarkus.logging.Log;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.transaction.Transactional;
 
@@ -42,6 +43,8 @@ public class StudentProjectionService {
         // Obtener todos los datos de la BBDD de escritura
         List<StudentCommandEntity> students =
                 commandRepository.listAll();
+
+        Log.info(String.format("Retrieved %d elements", students.size()));
 
 
         // Limpiar la proyección actual
